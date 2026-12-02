@@ -3,7 +3,7 @@ import Cocoa
 import CoreAudio
 
 @MainActor
-class AppDelegate: NSObject, NSApplicationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var statusItem: NSStatusItem!
     var deviceMenu: NSMenu!
     
@@ -17,14 +17,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var outputDevices: [(id: AudioDeviceID, name: String, isBluetooth: Bool)] = []
     var inputDevices: [(id: AudioDeviceID, name: String, isBluetooth: Bool)] = []
     
+    /// 防止事件风暴的节流任务
+    private var pendingRefresh: DispatchWorkItem?
+    
     // MARK: - Lifecycle
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusBar()
         refreshDevices()
         buildDeviceMenu()
+        setupAudioListener()
     }
     
     func applicationWillTerminate(_ notification: Notification) {
+        removeAudioListener()
     }
     
     // MARK: - Status Bar
@@ -35,6 +40,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     private func updateStatusIcon() {
         guard let button = statusItem.button else { return }
+        
+        // 每次更新图标前确保读到最新的系统默认输出设备
+        if let dev = AudioUtils.getCurrentOutputDevice() {
+            currentOutputDevice = dev
+            outputDeviceName = getDeviceName(for: dev)
+            outputIsBluetooth = AudioUtils.isBluetooth(for: dev)
+        }
         
         // 图标只看输出设备：蓝牙 → 蓝色天线，本机 → 橙色扬声器
         let symbolName = outputIsBluetooth ? "antenna.radiowaves.left.and.right" : "speaker.wave.2"
@@ -57,22 +69,26 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     // MARK: - Device Menu
     private func buildDeviceMenu() {
-        refreshDevices()
-        updateStatusIcon()
-        
         deviceMenu = NSMenu(title: "Sound Device Indicator")
+        deviceMenu.delegate = self
+        populateMenu(deviceMenu)
+        statusItem.menu = deviceMenu
+    }
+    
+    /// 向指定菜单填充所有条目
+    private func populateMenu(_ menu: NSMenu) {
         
         // Current output device info
         let curInfo = NSMenuItem(title: "当前输出: \(outputDeviceName)", action: nil, keyEquivalent: "")
         curInfo.isEnabled = false
-        deviceMenu.addItem(curInfo)
-        deviceMenu.addItem(NSMenuItem.separator())
+        menu.addItem(curInfo)
+        menu.addItem(NSMenuItem.separator())
         
         // Output devices header
         let outputHeader = NSMenuItem(title: "🔊 输出设备:", action: nil, keyEquivalent: "")
         outputHeader.attributedTitle = makeAttributedString("🔊 输出设备:", color: .systemGray)
         outputHeader.isEnabled = false
-        deviceMenu.addItem(outputHeader)
+        menu.addItem(outputHeader)
         
         for (id, name, isBluetooth) in outputDevices {
             let isSelected = id == currentOutputDevice
@@ -85,20 +101,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             if !isSelected {
                 menuItem.attributedTitle = makeAttributedString(itemTitle, color: .secondaryLabelColor)
             }
-            deviceMenu.addItem(menuItem)
+            menu.addItem(menuItem)
         }
         
         if outputDevices.isEmpty {
-            deviceMenu.addItem(withTitle: "  未找到输出设备", action: nil, keyEquivalent: "")
+            menu.addItem(withTitle: "  未找到输出设备", action: nil, keyEquivalent: "")
         }
         
-        deviceMenu.addItem(NSMenuItem.separator())
+        menu.addItem(NSMenuItem.separator())
         
         // Input devices header
         let inputHeader = NSMenuItem(title: "🎤 输入设备:", action: nil, keyEquivalent: "")
         inputHeader.attributedTitle = makeAttributedString("🎤 输入设备:", color: .systemGray)
         inputHeader.isEnabled = false
-        deviceMenu.addItem(inputHeader)
+        menu.addItem(inputHeader)
         
         for (id, name, isBluetooth) in inputDevices {
             let isSelected = id == currentInputDevice
@@ -111,24 +127,36 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             if !isSelected {
                 menuItem.attributedTitle = makeAttributedString(itemTitle, color: .secondaryLabelColor)
             }
-            deviceMenu.addItem(menuItem)
+            menu.addItem(menuItem)
         }
         
         if inputDevices.isEmpty {
-            deviceMenu.addItem(withTitle: "  未找到输入设备", action: nil, keyEquivalent: "")
+            menu.addItem(withTitle: "  未找到输入设备", action: nil, keyEquivalent: "")
         }
         
-        deviceMenu.addItem(NSMenuItem.separator())
+        menu.addItem(NSMenuItem.separator())
         
         // Quit
         let quitItem = NSMenuItem(title: "退出", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        deviceMenu.addItem(quitItem)
-        
-        statusItem.menu = deviceMenu
+        menu.addItem(quitItem)
     }
     
     private func makeAttributedString(_ text: String, color: NSColor) -> NSAttributedString {
         return NSAttributedString(string: text, attributes: [.foregroundColor: color])
+    }
+    
+    // MARK: - NSMenuDelegate
+    /// 每次菜单即将弹出：同步重读系统当前设备并填充条目，保证打开即准确。
+    /// 注意：menuNeedsUpdate 正是 AppKit 设计的"弹空前更新条目"时机，直接操作即可，
+    /// 绝不能在其它时机（如点击条目时）修改正在 tracking 的菜单，否则左键失效。
+    nonisolated func menuNeedsUpdate(_ menu: NSMenu) {
+        MainActor.assumeIsolated {
+            guard menu === self.deviceMenu else { return }
+            self.refreshDevices()
+            self.updateStatusIcon()
+            menu.removeAllItems()
+            self.populateMenu(menu)
+        }
     }
     
     // MARK: - Actions
@@ -136,11 +164,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard let num = sender.representedObject as? NSNumber else { return }
         let deviceID = AudioDeviceID(num.uint32Value)
         AudioUtils.setSystemOutputDevice(deviceID)
+        // 立即用新设备更新图标（菜单条目将在下次弹出时由 menuNeedsUpdate 重建）
         currentOutputDevice = deviceID
         outputDeviceName = getDeviceName(for: deviceID)
         outputIsBluetooth = AudioUtils.isBluetooth(for: deviceID)
         updateStatusIcon()
-        buildDeviceMenu()
+        // 系统切换默认设备有延迟，稍后校准
+        scheduleRefresh(after: 0.8)
     }
     
     @objc private func selectInputDevice(_ sender: NSMenuItem) {
@@ -150,7 +180,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         currentInputDevice = deviceID
         inputDeviceName = getDeviceName(for: deviceID)
         inputIsBluetooth = AudioUtils.isBluetooth(for: deviceID)
-        buildDeviceMenu()
+        scheduleRefresh(after: 0.8)
+    }
+    
+    // MARK: - Refresh with throttle & settle delay
+    /// macOS 在设备插拔/蓝牙连接时会自动切换默认设备，但属性更新是异步的。
+    /// 事件到达后先快速刷新，再延迟补一次“稳定值”刷新，避免读到旧设备。
+    private func scheduleRefresh(after seconds: TimeInterval) {
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.refreshDevices()
+            self.updateStatusIcon()
+            // 菜单若正打开则不重建（避免打断用户操作），下次打开自然最新
+        }
+        pendingRefresh?.cancel()
+        pendingRefresh = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: work)
     }
     
     // MARK: - Device Name
@@ -235,6 +280,64 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         self.inputDevices = input
     }
     
+    // MARK: - Core Audio Realtime Listener
+    /// C 函数指针回调（无捕获闭包），通过 userData 回到 self
+    private static let propertyListener: AudioObjectPropertyListenerProc = { _, _, _, inUserData in
+        guard let inUserData else { return noErr }
+        let delegate = Unmanaged<AppDelegate>.fromOpaque(inUserData).takeUnretainedValue()
+        // 硬件事件可能在任意线程触发，切回主线程处理
+        DispatchQueue.main.async {
+            delegate.handleHardwareChange()
+        }
+        return noErr
+    }
+    
+    private func handleHardwareChange() {
+        // 事件到达即刷一次，0.6s 后再校准一次（等待系统把默认设备切换落定）
+        refreshDevices()
+        updateStatusIcon()
+        scheduleRefresh(after: 0.6)
+    }
+    
+    private func setupAudioListener() {
+        let selectors: [AudioObjectPropertySelector] = [
+            kAudioHardwarePropertyDefaultOutputDevice,
+            kAudioHardwarePropertyDefaultInputDevice,
+            kAudioHardwarePropertyDevices
+        ]
+        let userData = UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        for selector in selectors {
+            var address = AudioObjectPropertyAddress(
+                mSelector: selector,
+                mScope: kAudioObjectPropertyScopeGlobal,
+                mElement: kAudioObjectPropertyElementMain
+            )
+            AudioObjectAddPropertyListener(AudioObjectID(kAudioObjectSystemObject),
+                                           &address,
+                                           Self.propertyListener,
+                                           userData)
+        }
+    }
+    
+    private func removeAudioListener() {
+        let selectors: [AudioObjectPropertySelector] = [
+            kAudioHardwarePropertyDefaultOutputDevice,
+            kAudioHardwarePropertyDefaultInputDevice,
+            kAudioHardwarePropertyDevices
+        ]
+        let userData = UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        for selector in selectors {
+            var address = AudioObjectPropertyAddress(
+                mSelector: selector,
+                mScope: kAudioObjectPropertyScopeGlobal,
+                mElement: kAudioObjectPropertyElementMain
+            )
+            AudioObjectRemovePropertyListener(AudioObjectID(kAudioObjectSystemObject),
+                                              &address,
+                                              Self.propertyListener,
+                                              userData)
+        }
+    }
 }
 
 // MARK: - Audio Utilities
