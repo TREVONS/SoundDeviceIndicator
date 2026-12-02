@@ -20,6 +20,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// 防止事件风暴的节流任务
     private var pendingRefresh: DispatchWorkItem?
     
+    /// macOS 切换默认输出设备时系统会自动把输入也切到同一设备上（HFP 行为）。
+    /// 记录用户真正选择的输入设备，用于事后还原。
+    private var lastUserChosenInput: AudioDeviceID?
+    private var pendingFixup: DispatchWorkItem?
+    private var restoringInput = false
+    
     // MARK: - Lifecycle
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusBar()
@@ -163,24 +169,56 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func selectOutputDevice(_ sender: NSMenuItem) {
         guard let num = sender.representedObject as? NSNumber else { return }
         let deviceID = AudioDeviceID(num.uint32Value)
+        // 记住用户真正想要的输入设备（之后若被系统连带改掉，就还原成它）
+        lastUserChosenInput = currentInputDevice ?? AudioUtils.getCurrentInputDevice()
         AudioUtils.setSystemOutputDevice(deviceID)
         // 立即用新设备更新图标（菜单条目将在下次弹出时由 menuNeedsUpdate 重建）
         currentOutputDevice = deviceID
         outputDeviceName = getDeviceName(for: deviceID)
         outputIsBluetooth = AudioUtils.isBluetooth(for: deviceID)
         updateStatusIcon()
-        // 系统切换默认设备有延迟，稍后校准
-        scheduleRefresh(after: 0.8)
+        // 系统切换默认设备有延迟，稍后校准并还原被连带改掉的输入
+        scheduleFixup(after: 0.6)
+        scheduleFixup(after: 1.5)
     }
     
     @objc private func selectInputDevice(_ sender: NSMenuItem) {
         guard let num = sender.representedObject as? NSNumber else { return }
         let deviceID = AudioDeviceID(num.uint32Value)
+        lastUserChosenInput = deviceID
         AudioUtils.setSystemInputDevice(deviceID)
         currentInputDevice = deviceID
         inputDeviceName = getDeviceName(for: deviceID)
         inputIsBluetooth = AudioUtils.isBluetooth(for: deviceID)
         scheduleRefresh(after: 0.8)
+    }
+    
+    /// 刷新状态 + 把被系统连带改掉的默认输入还原为用户上次选择的输入设备
+    private func fixupInputIfNeeded() {
+        refreshDevices()
+        updateStatusIcon()
+        guard let want = lastUserChosenInput, !restoringInput else { return }
+        if let actual = AudioUtils.getCurrentInputDevice(), actual != want,
+           inputDevices.contains(where: { $0.id == want }) {
+            restoringInput = true
+            AudioUtils.setSystemInputDevice(want)
+            currentInputDevice = want
+            inputDeviceName = getDeviceName(for: want)
+            inputIsBluetooth = AudioUtils.isBluetooth(for: want)
+            // 还原本身也会触发事件，放开锁并再确认一次
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+                self?.restoringInput = false
+            }
+        }
+    }
+    
+    private func scheduleFixup(after seconds: TimeInterval) {
+        let work = DispatchWorkItem { [weak self] in
+            self?.fixupInputIfNeeded()
+        }
+        pendingFixup?.cancel()
+        pendingFixup = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: work)
     }
     
     // MARK: - Refresh with throttle & settle delay
@@ -293,10 +331,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     
     private func handleHardwareChange() {
-        // 事件到达即刷一次，0.6s 后再校准一次（等待系统把默认设备切换落定）
-        refreshDevices()
-        updateStatusIcon()
-        scheduleRefresh(after: 0.6)
+        // 硬件事件到达即检查一次（含还原被连带改掉的输入），0.6s 后再校准
+        fixupInputIfNeeded()
+        scheduleFixup(after: 0.6)
     }
     
     private func setupAudioListener() {
