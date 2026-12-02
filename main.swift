@@ -1,1 +1,10 @@
-Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0zLjAtb3ItbGF0ZXIKaW1wb3J0IENvY29hCgpNYWluQWN0b3IuYXNzdW1lSXNvbGF0ZWQgewogICAgbGV0IGFwcCA9IE5TQXBwbGljYXRpb24uc2hhcmVkCiAgICBsZXQgZGVsZWdhdGUgPSBBcHBEZWxlZ2F0ZSgpCiAgICBhcHAuZGVsZWdhdGUgPSBkZWxlZ2F0ZQogICAgYXBwLnNldEFjdGl2YXRpb25Qb2xpY3koLmFjY2Vzc29yeSkKICAgIGFwcC5ydW4oKQp9Cg==
+// SPDX-License-Identifier: GPL-3.0-or-later
+import Cocoa
+
+MainActor.assumeIsolated {
+    let app = NSApplication.shared
+    let delegate = AppDelegate()
+    app.delegate = delegate
+    app.setActivationPolicy(.accessory)
+    app.run()
+}

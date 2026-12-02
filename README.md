@@ -1,1 +1,86 @@
-IyBTb3VuZERldmljZUluZGljYXRvcgoKbWFjT1Mg6I+c5Y2V5qCP6Z+z6aKR6K6+5aSH5oyH56S65Zmo44CC5Zyo54q25oCB5qCP5a6e5pe25pi+56S65b2T5YmN57O757ufKirovpPlh7rorr7lpIcqKueahOexu+Wei++8jOeCueWHu+WNs+WPr+W/q+mAn+WIh+aNoui+k+WFpS/ovpPlh7rorr7lpIfjgIIKCiMjIOWKn+iDvQoKLSAqKueKtuaAgeagj+Wbvuaghyoq77yI57q/5oCn6aOO5qC877yM6Ieq5Yqo6YCC6YWN5rexL+a1heiJsuiPnOWNleagj++8iQogIC0g8J+foCDmqZnoibLmiazlo7Dlmagg4oCUIOW9k+WJjei+k+WHuuS4uuacrOacuuiuvuWkh++8iOWGhee9ruaJrOWjsOWZqOOAgeiAs+acuuWtlOOAgVVTQiDlo7DljaHnrYnvvIkKICAtIPCflLUg6JOd6Imy5aSp57q/IOKAlCDlvZPliY3ovpPlh7rkuLrok53niZnorr7lpIfvvIjlkKvnu4/lhbjok53niZnkuI4gQkxF77yJCi0gKirmgqzlgZzmj5DnpLoqKu+8mum8oOagh+WBnOeVmeWcqOWbvuagh+S4iuaYvuekuuW9k+WJjei+k+WHuuiuvuWkh+WQjeensAotICoq54K55Ye76I+c5Y2VKirvvJoKICAtIOafpeeci+W9k+WJjem7mOiupOi+k+WHuuiuvuWkhwogIC0g5YiX5Ye65omA5pyJ6L6T5Ye66K6+5aSH77yM54K56YCJ5Y2z5YiH5o2i57O757uf6buY6K6k6L6T5Ye6CiAgLSDliJflh7rmiYDmnInovpPlhaXorr7lpIfvvIzngrnpgInljbPliIfmjaLns7vnu5/pu5jorqTovpPlhaUKICAtIOavj+S4quiuvuWkh+agh+azqCBgW+iTneeJmV1gIC8gYFvmnKzmnLpdYO+8jOW9k+WJjeiuvuWkh+W4piBg4pyTYCDliY3nvIAKLSAqKuWunuaXtuWIt+aWsCoq77ya5q+P5qyh5omT5byA6I+c5Y2V6Ieq5Yqo6YeN5paw5p6a5Li+6K6+5aSH77yI5o+S5YWlL+aLlOWHuuiAs+acuuOAgei/nuaOpeiTneeJmeiAs+acuuWQjueri+WNs+WPr+inge+8iQotICoq5ZCO5Y+w6L+Q6KGMKirvvJrml6AgRG9jayDlm77moIfvvIhgTFNVSUVsZW1lbnRg77yJ77yM5LiN5Y2g56iL5bqP5Z2eCgojIyDmiKrlm77or7TmmI4KCmBgYArnirbmgIHmoI86ICBb8J+UtSkpKSBdICAg4oaQIOato+WcqOS9v+eUqOiTneeJmei+k+WHugroj5zljZU6CiAg5b2T5YmN6L6T5Ye6OiBBaXJQb2RzIFBybwogIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogIPCflIog6L6T5Ye66K6+5aSHOgogICAgIOKckyBNYWNCb29rIFByb+aJrOWjsOWZqCBb5pys5py6XQogICAgICAgQWlyUG9kcyBQcm8gICAgICAgIFvok53niZldCiAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSACiAg8J+OpCDovpPlhaXorr7lpIc6CiAgICAg4pyTIE1hY0Jvb2sgUHJv6bqm5YWL6aOOICBb5pys5py6XQogICAgICAgQWlyUG9kcyBQcm8gICAgICAgIFvok53niZldCiAg4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSACiAg6YCA5Ye6ICAgICAgICAgICAgICAgICAg4oyYUQpgYGAKCiMjIOezu+e7n+imgeaxggoKLSBtYWNPUyAxNC4wIChTb25vbWEpIOaIluabtOmrmAotIEFwcGxlIFNpbGljb27vvIhhcm02NO+8ie+8m0ludGVsIE1hYyDpnIDoh6rooYzosIPmlbTnvJbor5EgdGFyZ2V0CgojIyDku47mupDnoIHmnoTlu7oKCjEuIOeUqCBYY29kZSAxNisg5omT5byAIGBTb3VuZERldmljZUluZGljYXRvci54Y29kZXByb2pgCjIuIOebtOaOpSAqKkNtZCArIFIqKiDov5DooYzvvIzmiJYgKipQcm9kdWN0IOKGkiBBcmNoaXZlKiog5ZCO6YCa6L+HCiAgICoqRGlzdHJpYnV0ZSBBcHAg4oaSIEN1c3RvbSDihpIgQ29weSBBcHAqKiDlr7zlh7ogYC5hcHBgCjMuIOaKiuWvvOWHuueahCBgU291bmREZXZpY2VJbmRpY2F0b3IuYXBwYCDmi5blhaUgYC9BcHBsaWNhdGlvbnNgCgojIyMg6aG555uu5YWz6ZSu6YWN572uCgp8IOmFjee9rumhuSB8IOWAvCB8CnwtLS0tLS0tLXwtLS0tLXwKfCBJbmZvLnBsaXN0IEZpbGUgfCBgdjEuMC9JbmZvLnBsaXN0YCB8CnwgR2VuZXJhdGUgSW5mby5wbGlzdCBGaWxlIHwgTk8gfAp8IFByb2R1Y3QgQnVuZGxlIElkZW50aWZpZXIgfCBgY29tLnRyZXZvbnMuc291bmRkZXZpY2VpbmRpY2F0b3JgIHwKfCBMU1VJRWxlbWVudCB8IFlFU++8iOmakOiXjyBEb2NrIOWbvuagh++8iSB8CnwgTFNBcHBsaWNhdGlvbkNhdGVnb3J5VHlwZSB8IGBwdWJsaWMuYXBwLWNhdGVnb3J5LnV0aWxpdGllc2AgfAp8IENGQnVuZGxlSWNvbkZpbGUgfCBgQXBwSWNvbmAgfAp8IOmTvuaOpeahhuaetiB8IENvY29hLCBDb3JlQXVkaW8gfAoKIyMg5a6J6KOF5ZCO6aaW5qyh6L+Q6KGMCgrnlLHkuo7mnKrlgZrlvIDlj5HogIXnrb7lkI3vvIxHYXRla2VlcGVyIOWPr+iDveaLpuaIquOAguWPs+mUriBhcHAg4oaSICoq5omT5byAKiog4oaSIOehruiupOWNs+WPr+aUvuihjOS4gOasoeOAggoKIyMg6K6+572u5byA5py66Ieq5ZCvCgrns7vnu5/orr7nva4g4oaSIOmAmueUqCDihpIg55m75b2V6aG5IOKGkiDjgIznmbvlvZXml7bmiZPlvIDjgI3ihpIgKiorKiog4oaSIOmAieaLqSBgU291bmREZXZpY2VJbmRpY2F0b3IuYXBwYAoKIyMg5oqA5pyv5a6e546wCgotIOWfuuS6jiAqKkNvcmUgQXVkaW8gQyBBUEkqKu+8iGBBdWRpb09iamVjdEdldFByb3BlcnR5RGF0YWAg57O75YiX77yJ6K+75Y+W5LiO6K6+572u57O757uf6buY6K6k6K6+5aSHCi0g6JOd54mZ5Yik5a6a77ya6K+75Y+W6K6+5aSH55qEIGBrQXVkaW9EZXZpY2VQcm9wZXJ0eVRyYW5zcG9ydFR5cGVg77yM5Yy56YWNCiAgYGtBdWRpb0RldmljZVRyYW5zcG9ydFR5cGVCbHVldG9vdGhgIOaIliBga0F1ZGlvRGV2aWNlVHJhbnNwb3J0VHlwZUJsdWV0b290aExFYAotIOi+k+WFpS/ovpPlh7rorr7lpIfljLrliIbvvJrmnprkuL7lkITorr7lpIfnmoQgYGtBdWRpb0RldmljZVByb3BlcnR5U3RyZWFtc2DvvIzmjIkgT3V0cHV0IC8gSW5wdXQgc2NvcGUg5YiG57G7Ci0g54q25oCB5qCP5Zu+5qCH5L2/55SoIFNGIFN5bWJvbHPvvIhgc3BlYWtlci53YXZlLjJgIC8gYGFudGVubmEucmFkaW93YXZlcy5sZWZ0LmFuZC5yaWdodGAgLyBgbWljYO+8ie+8jAogIOmAmui/hyBgTlNJbWFnZS5TeW1ib2xDb25maWd1cmF0aW9uKHBhbGV0dGVDb2xvcnM6KWAg552A6ImyCi0g57qvIEFwcEtpdO+8jOaXoOesrOS4ieaWueS+nei1lgoKIyMg5bey55+l6ZmQ5Yi2CgotIOiuvuWkh+WPmOWMlumHh+eUqOOAjOaJk+W8gOiPnOWNleaXtuWIt+aWsOOAjeetlueVpe+8jOmdnuWunuaXtuebkeWQrO+8iOiPnOWNleagj+minOiJsuWPr+iDveWcqOiuvuWkh+iiq+WFtuS7lueoi+W6j+WIh+aNouWQjuW7tui/n+WIsOS4i+asoeS6pOS6kuaJjeabtOaWsO+8iQotIOS7heaYvuekui/liIfmjaLns7vnu5/nuqfpu5jorqTorr7lpIfvvIzkuI3mlK/mjIHlpJrovpPlh7rogZrlkIjvvIhBZ2dyZWdhdGUgRGV2aWNl77yJ55qE6auY57qn6YWN572uCgojIyDorrjlj68KCkdQTC0zLjAtb3ItbGF0ZXIK
+# SoundDeviceIndicator
+
+macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输出设备**的类型，点击即可快速切换输入/输出设备。
+
+## 功能
+
+- **状态栏图标**（线性风格，自动适配深/浅色菜单栏）
+  - 🟠 橙色扬声器 — 当前输出为本机设备（内置扬声器、耳机孔、USB 声卡等）
+  - 🔵 蓝色天线 — 当前输出为蓝牙设备（含经典蓝牙与 BLE）
+- **悬停提示**：鼠标停留在图标上显示当前输出设备名称
+- **点击菜单**：
+  - 查看当前默认输出设备
+  - 列出所有输出设备，点选即切换系统默认输出
+  - 列出所有输入设备，点选即切换系统默认输入
+  - 每个设备标注 `[蓝牙]` / `[本机]`，当前设备带 `✓` 前缀
+- **实时刷新**：每次打开菜单自动重新枚举设备（插入/拔出耳机、连接蓝牙耳机后立即可见）
+- **后台运行**：无 Dock 图标（`LSUIElement`），不占程序坞
+
+## 截图说明
+
+```
+状态栏:  [🔵))) ]   ← 正在使用蓝牙输出
+菜单:
+  当前输出: AirPods Pro
+  ────────────────
+  🔊 输出设备:
+     ✓ MacBook Pro扬声器 [本机]
+       AirPods Pro        [蓝牙]
+  ────────────────
+  🎤 输入设备:
+     ✓ MacBook Pro麦克风  [本机]
+       AirPods Pro        [蓝牙]
+  ────────────────
+  退出                  ⌘Q
+```
+
+## 系统要求
+
+- macOS 14.0 (Sonoma) 或更高
+- Apple Silicon（arm64）；Intel Mac 需自行调整编译 target
+
+## 从源码构建
+
+1. 用 Xcode 16+ 打开 `SoundDeviceIndicator.xcodeproj`
+2. 直接 **Cmd + R** 运行，或 **Product → Archive** 后通过
+   **Distribute App → Custom → Copy App** 导出 `.app`
+3. 把导出的 `SoundDeviceIndicator.app` 拖入 `/Applications`
+
+### 项目关键配置
+
+| 配置项 | 值 |
+|--------|-----|
+| Info.plist File | `v1.0/Info.plist` |
+| Generate Info.plist File | NO |
+| Product Bundle Identifier | `com.trevons.sounddeviceindicator` |
+| LSUIElement | YES（隐藏 Dock 图标） |
+| LSApplicationCategoryType | `public.app-category.utilities` |
+| CFBundleIconFile | `AppIcon` |
+| 链接框架 | Cocoa, CoreAudio |
+
+## 安装后首次运行
+
+由于未做开发者签名，Gatekeeper 可能拦截。右键 app → **打开** → 确认即可放行一次。
+
+## 设置开机自启
+
+系统设置 → 通用 → 登录项 → 「登录时打开」→ **+** → 选择 `SoundDeviceIndicator.app`
+
+## 技术实现
+
+- 基于 **Core Audio C API**（`AudioObjectGetPropertyData` 系列）读取与设置系统默认设备
+- 蓝牙判定：读取设备的 `kAudioDevicePropertyTransportType`，匹配
+  `kAudioDeviceTransportTypeBluetooth` 或 `kAudioDeviceTransportTypeBluetoothLE`
+- 输入/输出设备区分：枚举各设备的 `kAudioDevicePropertyStreams`，按 Output / Input scope 分类
+- 状态栏图标使用 SF Symbols（`speaker.wave.2` / `antenna.radiowaves.left.and.right` / `mic`），
+  通过 `NSImage.SymbolConfiguration(paletteColors:)` 着色
+- 纯 AppKit，无第三方依赖
+
+## 已知限制
+
+- 设备变化采用「打开菜单时刷新」策略，非实时监听（菜单栏颜色可能在设备被其他程序切换后延迟到下次交互才更新）
+- 仅显示/切换系统级默认设备，不支持多输出聚合（Aggregate Device）的高级配置
+
+## 许可
+
+GPL-3.0-or-later

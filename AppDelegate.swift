@@ -1,1 +1,310 @@
-Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0zLjAtb3ItbGF0ZXIKaW1wb3J0IENvY29hCmltcG9ydCBDb3JlQXVkaW8KCkBNYWluQWN0b3IKY2xhc3MgQXBwRGVsZWdhdGU6IE5TT2JqZWN0LCBOU0FwcGxpY2F0aW9uRGVsZWdhdGUgewogICAgdmFyIHN0YXR1c0l0ZW06IE5TU3RhdHVzSXRlbSEKICAgIHZhciBkZXZpY2VNZW51OiBOU01lbnUhCiAgICAKICAgIC8vIE1BUks6IC0gU3RhdGUKICAgIHZhciBjdXJyZW50T3V0cHV0RGV2aWNlOiBBdWRpb0RldmljZUlEPwogICAgdmFyIGN1cnJlbnRJbnB1dERldmljZTogQXVkaW9EZXZpY2VJRD8KICAgIHZhciBvdXRwdXREZXZpY2VOYW1lOiBTdHJpbmcgPSAiIgogICAgdmFyIGlucHV0RGV2aWNlTmFtZTogU3RyaW5nID0gIiIKICAgIHZhciBvdXRwdXRJc0JsdWV0b290aDogQm9vbCA9IGZhbHNlCiAgICB2YXIgaW5wdXRJc0JsdWV0b290aDogQm9vbCA9IGZhbHNlCiAgICB2YXIgb3V0cHV0RGV2aWNlczogWyhpZDogQXVkaW9EZXZpY2VJRCwgbmFtZTogU3RyaW5nLCBpc0JsdWV0b290aDogQm9vbCldID0gW10KICAgIHZhciBpbnB1dERldmljZXM6IFsoaWQ6IEF1ZGlvRGV2aWNlSUQsIG5hbWU6IFN0cmluZywgaXNCbHVldG9vdGg6IEJvb2wpXSA9IFtdCiAgICAKICAgIC8vIE1BUks6IC0gTGlmZWN5Y2xlCiAgICBmdW5jIGFwcGxpY2F0aW9uRGlkRmluaXNoTGF1bmNoaW5nKF8gbm90aWZpY2F0aW9uOiBOb3RpZmljYXRpb24pIHsKICAgICAgICBzZXR1cFN0YXR1c0JhcigpCiAgICAgICAgcmVmcmVzaERldmljZXMoKQogICAgICAgIGJ1aWxkRGV2aWNlTWVudSgpCiAgICB9CiAgICAKICAgIGZ1bmMgYXBwbGljYXRpb25XaWxsVGVybWluYXRlKF8gbm90aWZpY2F0aW9uOiBOb3RpZmljYXRpb24pIHsKICAgIH0KICAgIAogICAgLy8gTUFSSzogLSBTdGF0dXMgQmFyCiAgICBwcml2YXRlIGZ1bmMgc2V0dXBTdGF0dXNCYXIoKSB7CiAgICAgICAgc3RhdHVzSXRlbSA9IE5TU3RhdHVzQmFyLnN5c3RlbS5zdGF0dXNJdGVtKHdpdGhMZW5ndGg6IE5TU3RhdHVzSXRlbS52YXJpYWJsZUxlbmd0aCkKICAgICAgICB1cGRhdGVTdGF0dXNJY29uKCkKICAgIH0KICAgIAogICAgcHJpdmF0ZSBmdW5jIHVwZGF0ZVN0YXR1c0ljb24oKSB7CiAgICAgICAgZ3VhcmQgbGV0IGJ1dHRvbiA9IHN0YXR1c0l0ZW0uYnV0dG9uIGVsc2UgeyByZXR1cm4gfQogICAgICAgIAogICAgICAgIC8vIOWbvuagh+WPqueci+i+k+WHuuiuvuWkh++8muiTneeJmSDihpIg6JOd6Imy5aSp57q/77yM5pys5py6IOKGkiDmqZnoibLmiazlo7DlmagKICAgICAgICBsZXQgc3ltYm9sTmFtZSA9IG91dHB1dElzQmx1ZXRvb3RoID8gImFudGVubmEucmFkaW93YXZlcy5sZWZ0LmFuZC5yaWdodCIgOiAic3BlYWtlci53YXZlLjIiCiAgICAgICAgbGV0IGNvbG9yOiBOU0NvbG9yID0gb3V0cHV0SXNCbHVldG9vdGggPyAuc3lzdGVtQmx1ZSA6IC5zeXN0ZW1PcmFuZ2UKICAgICAgICAKICAgICAgICBsZXQgY29uZmlnID0gTlNJbWFnZS5TeW1ib2xDb25maWd1cmF0aW9uKHBvaW50U2l6ZTogMTUsIHdlaWdodDogLnJlZ3VsYXIpCiAgICAgICAgICAgIC5hcHBseWluZyguaW5pdChwYWxldHRlQ29sb3JzOiBbY29sb3JdKSkKICAgICAgICBpZiBsZXQgaW1hZ2UgPSBOU0ltYWdlKHN5c3RlbVN5bWJvbE5hbWU6IHN5bWJvbE5hbWUsIGFjY2Vzc2liaWxpdHlEZXNjcmlwdGlvbjogbmlsKT8KICAgICAgICAgICAgLndpdGhTeW1ib2xDb25maWd1cmF0aW9uKGNvbmZpZykgewogICAgICAgICAgICBpbWFnZS5pc1RlbXBsYXRlID0gZmFsc2UKICAgICAgICAgICAgYnV0dG9uLmltYWdlID0gaW1hZ2UKICAgICAgICAgICAgYnV0dG9uLnRpdGxlID0gIiIKICAgICAgICB9IGVsc2UgewogICAgICAgICAgICBidXR0b24uaW1hZ2UgPSBuaWwKICAgICAgICAgICAgYnV0dG9uLnRpdGxlID0gb3V0cHV0SXNCbHVldG9vdGggPyAiQlQiIDogIk9VVCIKICAgICAgICB9CiAgICAgICAgCiAgICAgICAgYnV0dG9uLnRvb2xUaXAgPSAi6L6T5Ye6OiBcKG91dHB1dERldmljZU5hbWUpIgogICAgfQogICAgCiAgICAvLyBNQVJLOiAtIERldmljZSBNZW51CiAgICBwcml2YXRlIGZ1bmMgYnVpbGREZXZpY2VNZW51KCkgewogICAgICAgIHJlZnJlc2hEZXZpY2VzKCkKICAgICAgICB1cGRhdGVTdGF0dXNJY29uKCkKICAgICAgICAKICAgICAgICBkZXZpY2VNZW51ID0gTlNNZW51KHRpdGxlOiAiU291bmQgRGV2aWNlIEluZGljYXRvciIpCiAgICAgICAgCiAgICAgICAgLy8gQ3VycmVudCBvdXRwdXQgZGV2aWNlIGluZm8KICAgICAgICBsZXQgY3VySW5mbyA9IE5TTWVudUl0ZW0odGl0bGU6ICLlvZPliY3ovpPlh7o6IFwob3V0cHV0RGV2aWNlTmFtZSkiLCBhY3Rpb246IG5pbCwga2V5RXF1aXZhbGVudDogIiIpCiAgICAgICAgY3VySW5mby5pc0VuYWJsZWQgPSBmYWxzZQogICAgICAgIGRldmljZU1lbnUuYWRkSXRlbShjdXJJbmZvKQogICAgICAgIGRldmljZU1lbnUuYWRkSXRlbShOU01lbnVJdGVtLnNlcGFyYXRvcigpKQogICAgICAgIAogICAgICAgIC8vIE91dHB1dCBkZXZpY2VzIGhlYWRlcgogICAgICAgIGxldCBvdXRwdXRIZWFkZXIgPSBOU01lbnVJdGVtKHRpdGxlOiAi8J+UiiDovpPlh7rorr7lpIc6IiwgYWN0aW9uOiBuaWwsIGtleUVxdWl2YWxlbnQ6ICIiKQogICAgICAgIG91dHB1dEhlYWRlci5hdHRyaWJ1dGVkVGl0bGUgPSBtYWtlQXR0cmlidXRlZFN0cmluZygi8J+UiiDovpPlh7rorr7lpIc6IiwgY29sb3I6IC5zeXN0ZW1HcmF5KQogICAgICAgIG91dHB1dEhlYWRlci5pc0VuYWJsZWQgPSBmYWxzZQogICAgICAgIGRldmljZU1lbnUuYWRkSXRlbShvdXRwdXRIZWFkZXIpCiAgICAgICAgCiAgICAgICAgZm9yIChpZCwgbmFtZSwgaXNCbHVldG9vdGgpIGluIG91dHB1dERldmljZXMgewogICAgICAgICAgICBsZXQgaXNTZWxlY3RlZCA9IGlkID09IGN1cnJlbnRPdXRwdXREZXZpY2UKICAgICAgICAgICAgbGV0IHByZWZpeCA9IGlzU2VsZWN0ZWQgPyAi4pyTICIgOiAiICAgIgogICAgICAgICAgICBsZXQgYnRUYWcgPSBpc0JsdWV0b290aCA/ICIgW+iTneeJmV0iIDogIiBb5pys5py6XSIKICAgICAgICAgICAgbGV0IGl0ZW1UaXRsZSA9ICJcKHByZWZpeClcKG5hbWUpXChidFRhZykiCiAgICAgICAgICAgIGxldCBtZW51SXRlbSA9IE5TTWVudUl0ZW0odGl0bGU6IGl0ZW1UaXRsZSwgYWN0aW9uOiAjc2VsZWN0b3Ioc2VsZWN0T3V0cHV0RGV2aWNlKF86KSksIGtleUVxdWl2YWxlbnQ6ICIiKQogICAgICAgICAgICBtZW51SXRlbS50YXJnZXQgPSBzZWxmCiAgICAgICAgICAgIG1lbnVJdGVtLnJlcHJlc2VudGVkT2JqZWN0ID0gTlNOdW1iZXIodmFsdWU6IGlkKQogICAgICAgICAgICBpZiAhaXNTZWxlY3RlZCB7CiAgICAgICAgICAgICAgICBtZW51SXRlbS5hdHRyaWJ1dGVkVGl0bGUgPSBtYWtlQXR0cmlidXRlZFN0cmluZyhpdGVtVGl0bGUsIGNvbG9yOiAuc2Vjb25kYXJ5TGFiZWxDb2xvcikKICAgICAgICAgICAgfQogICAgICAgICAgICBkZXZpY2VNZW51LmFkZEl0ZW0obWVudUl0ZW0pCiAgICAgICAgfQogICAgICAgIAogICAgICAgIGlmIG91dHB1dERldmljZXMuaXNFbXB0eSB7CiAgICAgICAgICAgIGRldmljZU1lbnUuYWRkSXRlbSh3aXRoVGl0bGU6ICIgIOacquaJvuWIsOi+k+WHuuiuvuWkhyIsIGFjdGlvbjogbmlsLCBrZXlFcXVpdmFsZW50OiAiIikKICAgICAgICB9CiAgICAgICAgCiAgICAgICAgZGV2aWNlTWVudS5hZGRJdGVtKE5TTWVudUl0ZW0uc2VwYXJhdG9yKCkpCiAgICAgICAgCiAgICAgICAgLy8gSW5wdXQgZGV2aWNlcyBoZWFkZXIKICAgICAgICBsZXQgaW5wdXRIZWFkZXIgPSBOU01lbnVJdGVtKHRpdGxlOiAi8J+OpCDovpPlhaXorr7lpIc6IiwgYWN0aW9uOiBuaWwsIGtleUVxdWl2YWxlbnQ6ICIiKQogICAgICAgIGlucHV0SGVhZGVyLmF0dHJpYnV0ZWRUaXRsZSA9IG1ha2VBdHRyaWJ1dGVkU3RyaW5nKCLwn46kIOi+k+WFpeiuvuWkhzoiLCBjb2xvcjogLnN5c3RlbUdyYXkpCiAgICAgICAgaW5wdXRIZWFkZXIuaXNFbmFibGVkID0gZmFsc2UKICAgICAgICBkZXZpY2VNZW51LmFkZEl0ZW0oaW5wdXRIZWFkZXIpCiAgICAgICAgCiAgICAgICAgZm9yIChpZCwgbmFtZSwgaXNCbHVldG9vdGgpIGluIGlucHV0RGV2aWNlcyB7CiAgICAgICAgICAgIGxldCBpc1NlbGVjdGVkID0gaWQgPT0gY3VycmVudElucHV0RGV2aWNlCiAgICAgICAgICAgIGxldCBwcmVmaXggPSBpc1NlbGVjdGVkID8gIuKckyAiIDogIiAgICIKICAgICAgICAgICAgbGV0IGJ0VGFnID0gaXNCbHVldG9vdGggPyAiIFvok53niZldIiA6ICIgW+acrOacul0iCiAgICAgICAgICAgIGxldCBpdGVtVGl0bGUgPSAiXChwcmVmaXgpXChuYW1lKVwoYnRUYWcpIgogICAgICAgICAgICBsZXQgbWVudUl0ZW0gPSBOU01lbnVJdGVtKHRpdGxlOiBpdGVtVGl0bGUsIGFjdGlvbjogI3NlbGVjdG9yKHNlbGVjdElucHV0RGV2aWNlKF86KSksIGtleUVxdWl2YWxlbnQ6ICIiKQogICAgICAgICAgICBtZW51SXRlbS50YXJnZXQgPSBzZWxmCiAgICAgICAgICAgIG1lbnVJdGVtLnJlcHJlc2VudGVkT2JqZWN0ID0gTlNOdW1iZXIodmFsdWU6IGlkKQogICAgICAgICAgICBpZiAhaXNTZWxlY3RlZCB7CiAgICAgICAgICAgICAgICBtZW51SXRlbS5hdHRyaWJ1dGVkVGl0bGUgPSBtYWtlQXR0cmlidXRlZFN0cmluZyhpdGVtVGl0bGUsIGNvbG9yOiAuc2Vjb25kYXJ5TGFiZWxDb2xvcikKICAgICAgICAgICAgfQogICAgICAgICAgICBkZXZpY2VNZW51LmFkZEl0ZW0obWVudUl0ZW0pCiAgICAgICAgfQogICAgICAgIAogICAgICAgIGlmIGlucHV0RGV2aWNlcy5pc0VtcHR5IHsKICAgICAgICAgICAgZGV2aWNlTWVudS5hZGRJdGVtKHdpdGhUaXRsZTogIiAg5pyq5om+5Yiw6L6T5YWl6K6+5aSHIiwgYWN0aW9uOiBuaWwsIGtleUVxdWl2YWxlbnQ6ICIiKQogICAgICAgIH0KICAgICAgICAKICAgICAgICBkZXZpY2VNZW51LmFkZEl0ZW0oTlNNZW51SXRlbS5zZXBhcmF0b3IoKSkKICAgICAgICAKICAgICAgICAvLyBRdWl0CiAgICAgICAgbGV0IHF1aXRJdGVtID0gTlNNZW51SXRlbSh0aXRsZTogIumAgOWHuiIsIGFjdGlvbjogI3NlbGVjdG9yKE5TQXBwbGljYXRpb24udGVybWluYXRlKF86KSksIGtleUVxdWl2YWxlbnQ6ICJxIikKICAgICAgICBkZXZpY2VNZW51LmFkZEl0ZW0ocXVpdEl0ZW0pCiAgICAgICAgCiAgICAgICAgc3RhdHVzSXRlbS5tZW51ID0gZGV2aWNlTWVudQogICAgfQogICAgCiAgICBwcml2YXRlIGZ1bmMgbWFrZUF0dHJpYnV0ZWRTdHJpbmcoXyB0ZXh0OiBTdHJpbmcsIGNvbG9yOiBOU0NvbG9yKSAtPiBOU0F0dHJpYnV0ZWRTdHJpbmcgewogICAgICAgIHJldHVybiBOU0F0dHJpYnV0ZWRTdHJpbmcoc3RyaW5nOiB0ZXh0LCBhdHRyaWJ1dGVzOiBbLmZvcmVncm91bmRDb2xvcjogY29sb3JdKQogICAgfQogICAgCiAgICAvLyBNQVJLOiAtIEFjdGlvbnMKICAgIEBvYmpjIHByaXZhdGUgZnVuYyBzZWxlY3RPdXRwdXREZXZpY2UoXyBzZW5kZXI6IE5TTWVudUl0ZW0pIHsKICAgICAgICBndWFyZCBsZXQgbnVtID0gc2VuZGVyLnJlcHJlc2VudGVkT2JqZWN0IGFzPyBOU051bWJlciBlbHNlIHsgcmV0dXJuIH0KICAgICAgICBsZXQgZGV2aWNlSUQgPSBBdWRpb0RldmljZUlEKG51bS51aW50MzJWYWx1ZSkKICAgICAgICBBdWRpb1V0aWxzLnNldFN5c3RlbU91dHB1dERldmljZShkZXZpY2VJRCkKICAgICAgICBjdXJyZW50T3V0cHV0RGV2aWNlID0gZGV2aWNlSUQKICAgICAgICBvdXRwdXREZXZpY2VOYW1lID0gZ2V0RGV2aWNlTmFtZShmb3I6IGRldmljZUlEKQogICAgICAgIG91dHB1dElzQmx1ZXRvb3RoID0gQXVkaW9VdGlscy5pc0JsdWV0b290aChmb3I6IGRldmljZUlEKQogICAgICAgIHVwZGF0ZVN0YXR1c0ljb24oKQogICAgICAgIGJ1aWxkRGV2aWNlTWVudSgpCiAgICB9CiAgICAKICAgIEBvYmpjIHByaXZhdGUgZnVuYyBzZWxlY3RJbnB1dERldmljZShfIHNlbmRlcjogTlNNZW51SXRlbSkgewogICAgICAgIGd1YXJkIGxldCBudW0gPSBzZW5kZXIucmVwcmVzZW50ZWRPYmplY3QgYXM/IE5TTnVtYmVyIGVsc2UgeyByZXR1cm4gfQogICAgICAgIGxldCBkZXZpY2VJRCA9IEF1ZGlvRGV2aWNlSUQobnVtLnVpbnQzMlZhbHVlKQogICAgICAgIEF1ZGlvVXRpbHMuc2V0U3lzdGVtSW5wdXREZXZpY2UoZGV2aWNlSUQpCiAgICAgICAgY3VycmVudElucHV0RGV2aWNlID0gZGV2aWNlSUQKICAgICAgICBpbnB1dERldmljZU5hbWUgPSBnZXREZXZpY2VOYW1lKGZvcjogZGV2aWNlSUQpCiAgICAgICAgaW5wdXRJc0JsdWV0b290aCA9IEF1ZGlvVXRpbHMuaXNCbHVldG9vdGgoZm9yOiBkZXZpY2VJRCkKICAgICAgICBidWlsZERldmljZU1lbnUoKQogICAgfQogICAgCiAgICAvLyBNQVJLOiAtIERldmljZSBOYW1lCiAgICBwcml2YXRlIGZ1bmMgZ2V0RGV2aWNlTmFtZShmb3IgZGV2aWNlSUQ6IEF1ZGlvRGV2aWNlSUQpIC0+IFN0cmluZyB7CiAgICAgICAgdmFyIGFkZHJlc3MgPSBBdWRpb09iamVjdFByb3BlcnR5QWRkcmVzcygKICAgICAgICAgICAgbVNlbGVjdG9yOiBrQXVkaW9EZXZpY2VQcm9wZXJ0eURldmljZU5hbWVDRlN0cmluZywKICAgICAgICAgICAgbVNjb3BlOiBrQXVkaW9PYmplY3RQcm9wZXJ0eVNjb3BlR2xvYmFsLAogICAgICAgICAgICBtRWxlbWVudDoga0F1ZGlvT2JqZWN0UHJvcGVydHlFbGVtZW50TWFpbgogICAgICAgICkKICAgICAgICB2YXIgdW5tYW5hZ2VkTmFtZTogVW5tYW5hZ2VkPENGU3RyaW5nPj8KICAgICAgICB2YXIgc2l6ZSA9IFVJbnQzMihNZW1vcnlMYXlvdXQ8VW5tYW5hZ2VkPENGU3RyaW5nPj8+LnNpemUpCiAgICAgICAgCiAgICAgICAgbGV0IHN0YXR1cyA9IEF1ZGlvT2JqZWN0R2V0UHJvcGVydHlEYXRhKGRldmljZUlELCAmYWRkcmVzcywgMCwgbmlsLCAmc2l6ZSwgJnVubWFuYWdlZE5hbWUpCiAgICAgICAgaWYgc3RhdHVzID09IG5vRXJyLCBsZXQgbmFtZSA9IHVubWFuYWdlZE5hbWU/LnRha2VVbnJldGFpbmVkVmFsdWUoKSB7CiAgICAgICAgICAgIHJldHVybiBuYW1lIGFzIFN0cmluZwogICAgICAgIH0KICAgICAgICByZXR1cm4gIuacquefpeiuvuWkhyIKICAgIH0KICAgIAogICAgLy8gTUFSSzogLSBBdWRpbyBEZXZpY2UgRGlzY292ZXJ5CiAgICBwcml2YXRlIGZ1bmMgcmVmcmVzaERldmljZXMoKSB7CiAgICAgICAgdmFyIGRldmljZUxpc3QgPSBBdWRpb09iamVjdFByb3BlcnR5QWRkcmVzcygKICAgICAgICAgICAgbVNlbGVjdG9yOiBrQXVkaW9IYXJkd2FyZVByb3BlcnR5RGV2aWNlcywKICAgICAgICAgICAgbVNjb3BlOiBrQXVkaW9PYmplY3RQcm9wZXJ0eVNjb3BlR2xvYmFsLAogICAgICAgICAgICBtRWxlbWVudDoga0F1ZGlvT2JqZWN0UHJvcGVydHlFbGVtZW50TWFpbgogICAgICAgICkKICAgICAgICAKICAgICAgICB2YXIgc2l6ZTogVUludDMyID0gMAogICAgICAgIEF1ZGlvT2JqZWN0R2V0UHJvcGVydHlEYXRhU2l6ZShBdWRpb09iamVjdElEKGtBdWRpb09iamVjdFN5c3RlbU9iamVjdCksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZkZXZpY2VMaXN0LCAwLCBuaWwsICZzaXplKQogICAgICAgIAogICAgICAgIGxldCBjb3VudCA9IEludChzaXplKSAvIE1lbW9yeUxheW91dDxBdWRpb0RldmljZUlEPi5zaXplCiAgICAgICAgdmFyIGRldmljZXMgPSBbQXVkaW9EZXZpY2VJRF0ocmVwZWF0aW5nOiAwLCBjb3VudDogY291bnQpCiAgICAgICAgQXVkaW9PYmplY3RHZXRQcm9wZXJ0eURhdGEoQXVkaW9PYmplY3RJRChrQXVkaW9PYmplY3RTeXN0ZW1PYmplY3QpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZkZXZpY2VMaXN0LCAwLCBuaWwsICZzaXplLCAmZGV2aWNlcykKICAgICAgICAKICAgICAgICB2YXIgb3V0cHV0OiBbKGlkOiBBdWRpb0RldmljZUlELCBuYW1lOiBTdHJpbmcsIGlzQmx1ZXRvb3RoOiBCb29sKV0gPSBbXQogICAgICAgIHZhciBpbnB1dDogWyhpZDogQXVkaW9EZXZpY2VJRCwgbmFtZTogU3RyaW5nLCBpc0JsdWV0b290aDogQm9vbCldID0gW10KICAgICAgICAKICAgICAgICBmb3IgZGV2aWNlSUQgaW4gZGV2aWNlcyB7CiAgICAgICAgICAgIC8vIENoZWNrIG91dHB1dCBzdHJlYW1zCiAgICAgICAgICAgIHZhciBvdXRBZGRyID0gQXVkaW9PYmplY3RQcm9wZXJ0eUFkZHJlc3MoCiAgICAgICAgICAgICAgICBtU2VsZWN0b3I6IGtBdWRpb0RldmljZVByb3BlcnR5U3RyZWFtcywKICAgICAgICAgICAgICAgIG1TY29wZToga0F1ZGlvT2JqZWN0UHJvcGVydHlTY29wZU91dHB1dCwKICAgICAgICAgICAgICAgIG1FbGVtZW50OiBrQXVkaW9PYmplY3RQcm9wZXJ0eUVsZW1lbnRNYWluCiAgICAgICAgICAgICkKICAgICAgICAgICAgdmFyIHN0cmVhbVNpemU6IFVJbnQzMiA9IDAKICAgICAgICAgICAgaWYgQXVkaW9PYmplY3RHZXRQcm9wZXJ0eURhdGFTaXplKGRldmljZUlELCAmb3V0QWRkciwgMCwgbmlsLCAmc3RyZWFtU2l6ZSkgPT0gbm9FcnIgJiYgc3RyZWFtU2l6ZSA+IDAgewogICAgICAgICAgICAgICAgbGV0IG4gPSBJbnQoc3RyZWFtU2l6ZSkgLyBNZW1vcnlMYXlvdXQ8QXVkaW9PYmplY3RJRD4uc2l6ZQogICAgICAgICAgICAgICAgdmFyIHN0cmVhbXMgPSBbQXVkaW9PYmplY3RJRF0ocmVwZWF0aW5nOiAwLCBjb3VudDogbikKICAgICAgICAgICAgICAgIEF1ZGlvT2JqZWN0R2V0UHJvcGVydHlEYXRhKGRldmljZUlELCAmb3V0QWRkciwgMCwgbmlsLCAmc3RyZWFtU2l6ZSwgJnN0cmVhbXMpCiAgICAgICAgICAgICAgICBpZiAhc3RyZWFtcy5pc0VtcHR5IHsKICAgICAgICAgICAgICAgICAgICBvdXRwdXQuYXBwZW5kKChkZXZpY2VJRCwgZ2V0RGV2aWNlTmFtZShmb3I6IGRldmljZUlEKSwgQXVkaW9VdGlscy5pc0JsdWV0b290aChmb3I6IGRldmljZUlEKSkpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgCiAgICAgICAgICAgIC8vIENoZWNrIGlucHV0IHN0cmVhbXMKICAgICAgICAgICAgdmFyIGluQWRkciA9IEF1ZGlvT2JqZWN0UHJvcGVydHlBZGRyZXNzKAogICAgICAgICAgICAgICAgbVNlbGVjdG9yOiBrQXVkaW9EZXZpY2VQcm9wZXJ0eVN0cmVhbXMsCiAgICAgICAgICAgICAgICBtU2NvcGU6IGtBdWRpb09iamVjdFByb3BlcnR5U2NvcGVJbnB1dCwKICAgICAgICAgICAgICAgIG1FbGVtZW50OiBrQXVkaW9PYmplY3RQcm9wZXJ0eUVsZW1lbnRNYWluCiAgICAgICAgICAgICkKICAgICAgICAgICAgc3RyZWFtU2l6ZSA9IDAKICAgICAgICAgICAgaWYgQXVkaW9PYmplY3RHZXRQcm9wZXJ0eURhdGFTaXplKGRldmljZUlELCAmaW5BZGRyLCAwLCBuaWwsICZzdHJlYW1TaXplKSA9PSBub0VyciAmJiBzdHJlYW1TaXplID4gMCB7CiAgICAgICAgICAgICAgICBsZXQgbiA9IEludChzdHJlYW1TaXplKSAvIE1lbW9yeUxheW91dDxBdWRpb09iamVjdElEPi5zaXplCiAgICAgICAgICAgICAgICB2YXIgc3RyZWFtcyA9IFtBdWRpb09iamVjdElEXShyZXBlYXRpbmc6IDAsIGNvdW50OiBuKQogICAgICAgICAgICAgICAgQXVkaW9PYmplY3RHZXRQcm9wZXJ0eURhdGEoZGV2aWNlSUQsICZpbkFkZHIsIDAsIG5pbCwgJnN0cmVhbVNpemUsICZzdHJlYW1zKQogICAgICAgICAgICAgICAgaWYgIXN0cmVhbXMuaXNFbXB0eSB7CiAgICAgICAgICAgICAgICAgICAgaW5wdXQuYXBwZW5kKChkZXZpY2VJRCwgZ2V0RGV2aWNlTmFtZShmb3I6IGRldmljZUlEKSwgQXVkaW9VdGlscy5pc0JsdWV0b290aChmb3I6IGRldmljZUlEKSkpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgCiAgICAgICAgY3VycmVudE91dHB1dERldmljZSA9IEF1ZGlvVXRpbHMuZ2V0Q3VycmVudE91dHB1dERldmljZSgpCiAgICAgICAgY3VycmVudElucHV0RGV2aWNlID0gQXVkaW9VdGlscy5nZXRDdXJyZW50SW5wdXREZXZpY2UoKQogICAgICAgIG91dHB1dERldmljZU5hbWUgPSBjdXJyZW50T3V0cHV0RGV2aWNlLm1hcCB7IGdldERldmljZU5hbWUoZm9yOiAkMCkgfSA/PyAi5pyq5om+5YiwIgogICAgICAgIGlucHV0RGV2aWNlTmFtZSA9IGN1cnJlbnRJbnB1dERldmljZS5tYXAgeyBnZXREZXZpY2VOYW1lKGZvcjogJDApIH0gPz8gIuacquaJvuWIsCIKICAgICAgICBvdXRwdXRJc0JsdWV0b290aCA9IEF1ZGlvVXRpbHMuaXNCbHVldG9vdGgoZm9yOiBjdXJyZW50T3V0cHV0RGV2aWNlKQogICAgICAgIGlucHV0SXNCbHVldG9vdGggPSBBdWRpb1V0aWxzLmlzQmx1ZXRvb3RoKGZvcjogY3VycmVudElucHV0RGV2aWNlKQogICAgICAgIAogICAgICAgIHNlbGYub3V0cHV0RGV2aWNlcyA9IG91dHB1dAogICAgICAgIHNlbGYuaW5wdXREZXZpY2VzID0gaW5wdXQKICAgIH0KICAgIAp9CgovLyBNQVJLOiAtIEF1ZGlvIFV0aWxpdGllcwpzdHJ1Y3QgQXVkaW9VdGlscyB7CiAgICBzdGF0aWMgZnVuYyBnZXRDdXJyZW50T3V0cHV0RGV2aWNlKCkgLT4gQXVkaW9EZXZpY2VJRD8gewogICAgICAgIHZhciBhZGRyZXNzID0gQXVkaW9PYmplY3RQcm9wZXJ0eUFkZHJlc3MoCiAgICAgICAgICAgIG1TZWxlY3Rvcjoga0F1ZGlvSGFyZHdhcmVQcm9wZXJ0eURlZmF1bHRPdXRwdXREZXZpY2UsCiAgICAgICAgICAgIG1TY29wZToga0F1ZGlvT2JqZWN0UHJvcGVydHlTY29wZUdsb2JhbCwKICAgICAgICAgICAgbUVsZW1lbnQ6IGtBdWRpb09iamVjdFByb3BlcnR5RWxlbWVudE1haW4KICAgICAgICApCiAgICAgICAgdmFyIGRldmljZUlEID0gQXVkaW9EZXZpY2VJRCgwKQogICAgICAgIHZhciBzaXplID0gVUludDMyKE1lbW9yeUxheW91dDxBdWRpb0RldmljZUlEPi5zaXplKQogICAgICAgIGxldCBzdGF0dXMgPSBBdWRpb09iamVjdEdldFByb3BlcnR5RGF0YShBdWRpb09iamVjdElEKGtBdWRpb09iamVjdFN5c3RlbU9iamVjdCksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZhZGRyZXNzLCAwLCBuaWwsICZzaXplLCAmZGV2aWNlSUQpCiAgICAgICAgZ3VhcmQgc3RhdHVzID09IG5vRXJyLCBkZXZpY2VJRCAhPSAwIGVsc2UgeyByZXR1cm4gbmlsIH0KICAgICAgICByZXR1cm4gZGV2aWNlSUQKICAgIH0KICAgIAogICAgc3RhdGljIGZ1bmMgZ2V0Q3VycmVudElucHV0RGV2aWNlKCkgLT4gQXVkaW9EZXZpY2VJRD8gewogICAgICAgIHZhciBhZGRyZXNzID0gQXVkaW9PYmplY3RQcm9wZXJ0eUFkZHJlc3MoCiAgICAgICAgICAgIG1TZWxlY3Rvcjoga0F1ZGlvSGFyZHdhcmVQcm9wZXJ0eURlZmF1bHRJbnB1dERldmljZSwKICAgICAgICAgICAgbVNjb3BlOiBrQXVkaW9PYmplY3RQcm9wZXJ0eVNjb3BlR2xvYmFsLAogICAgICAgICAgICBtRWxlbWVudDoga0F1ZGlvT2JqZWN0UHJvcGVydHlFbGVtZW50TWFpbgogICAgICAgICkKICAgICAgICB2YXIgZGV2aWNlSUQgPSBBdWRpb0RldmljZUlEKDApCiAgICAgICAgdmFyIHNpemUgPSBVSW50MzIoTWVtb3J5TGF5b3V0PEF1ZGlvRGV2aWNlSUQ+LnNpemUpCiAgICAgICAgbGV0IHN0YXR1cyA9IEF1ZGlvT2JqZWN0R2V0UHJvcGVydHlEYXRhKEF1ZGlvT2JqZWN0SUQoa0F1ZGlvT2JqZWN0U3lzdGVtT2JqZWN0KSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJmFkZHJlc3MsIDAsIG5pbCwgJnNpemUsICZkZXZpY2VJRCkKICAgICAgICBndWFyZCBzdGF0dXMgPT0gbm9FcnIsIGRldmljZUlEICE9IDAgZWxzZSB7IHJldHVybiBuaWwgfQogICAgICAgIHJldHVybiBkZXZpY2VJRAogICAgfQogICAgCiAgICBzdGF0aWMgZnVuYyBpc0JsdWV0b290aChmb3IgZGV2aWNlSUQ6IEF1ZGlvRGV2aWNlSUQ/KSAtPiBCb29sIHsKICAgICAgICBndWFyZCBsZXQgZGV2aWNlSUQgPSBkZXZpY2VJRCBlbHNlIHsgcmV0dXJuIGZhbHNlIH0KICAgICAgICB2YXIgdHJhbnNwb3J0VHlwZTogVUludDMyID0gMAogICAgICAgIHZhciBhZGRyZXNzID0gQXVkaW9PYmplY3RQcm9wZXJ0eUFkZHJlc3MoCiAgICAgICAgICAgIG1TZWxlY3Rvcjoga0F1ZGlvRGV2aWNlUHJvcGVydHlUcmFuc3BvcnRUeXBlLAogICAgICAgICAgICBtU2NvcGU6IGtBdWRpb09iamVjdFByb3BlcnR5U2NvcGVHbG9iYWwsCiAgICAgICAgICAgIG1FbGVtZW50OiBrQXVkaW9PYmplY3RQcm9wZXJ0eUVsZW1lbnRNYWluCiAgICAgICAgKQogICAgICAgIHZhciBzaXplID0gVUludDMyKE1lbW9yeUxheW91dDxVSW50MzI+LnNpemUpCiAgICAgICAgbGV0IHN0YXR1cyA9IEF1ZGlvT2JqZWN0R2V0UHJvcGVydHlEYXRhKGRldmljZUlELCAmYWRkcmVzcywgMCwgbmlsLCAmc2l6ZSwgJnRyYW5zcG9ydFR5cGUpCiAgICAgICAgZ3VhcmQgc3RhdHVzID09IG5vRXJyIGVsc2UgeyByZXR1cm4gZmFsc2UgfQogICAgICAgIHJldHVybiB0cmFuc3BvcnRUeXBlID09IGtBdWRpb0RldmljZVRyYW5zcG9ydFR5cGVCbHVldG9vdGggfHwKICAgICAgICAgICAgICAgdHJhbnNwb3J0VHlwZSA9PSBrQXVkaW9EZXZpY2VUcmFuc3BvcnRUeXBlQmx1ZXRvb3RoTEUKICAgIH0KICAgIAogICAgc3RhdGljIGZ1bmMgc2V0U3lzdGVtT3V0cHV0RGV2aWNlKF8gZGV2aWNlSUQ6IEF1ZGlvRGV2aWNlSUQpIHsKICAgICAgICB2YXIgbXV0YWJsZURldmljZUlEID0gZGV2aWNlSUQKICAgICAgICB2YXIgYWRkcmVzcyA9IEF1ZGlvT2JqZWN0UHJvcGVydHlBZGRyZXNzKAogICAgICAgICAgICBtU2VsZWN0b3I6IGtBdWRpb0hhcmR3YXJlUHJvcGVydHlEZWZhdWx0T3V0cHV0RGV2aWNlLAogICAgICAgICAgICBtU2NvcGU6IGtBdWRpb09iamVjdFByb3BlcnR5U2NvcGVHbG9iYWwsCiAgICAgICAgICAgIG1FbGVtZW50OiBrQXVkaW9PYmplY3RQcm9wZXJ0eUVsZW1lbnRNYWluCiAgICAgICAgKQogICAgICAgIEF1ZGlvT2JqZWN0U2V0UHJvcGVydHlEYXRhKEF1ZGlvT2JqZWN0SUQoa0F1ZGlvT2JqZWN0U3lzdGVtT2JqZWN0KSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAmYWRkcmVzcywgMCwgbmlsLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFVJbnQzMihNZW1vcnlMYXlvdXQ8QXVkaW9EZXZpY2VJRD4uc2l6ZSksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJm11dGFibGVEZXZpY2VJRCkKICAgIH0KICAgIAogICAgc3RhdGljIGZ1bmMgc2V0U3lzdGVtSW5wdXREZXZpY2UoXyBkZXZpY2VJRDogQXVkaW9EZXZpY2VJRCkgewogICAgICAgIHZhciBtdXRhYmxlRGV2aWNlSUQgPSBkZXZpY2VJRAogICAgICAgIHZhciBhZGRyZXNzID0gQXVkaW9PYmplY3RQcm9wZXJ0eUFkZHJlc3MoCiAgICAgICAgICAgIG1TZWxlY3Rvcjoga0F1ZGlvSGFyZHdhcmVQcm9wZXJ0eURlZmF1bHRJbnB1dERldmljZSwKICAgICAgICAgICAgbVNjb3BlOiBrQXVkaW9PYmplY3RQcm9wZXJ0eVNjb3BlR2xvYmFsLAogICAgICAgICAgICBtRWxlbWVudDoga0F1ZGlvT2JqZWN0UHJvcGVydHlFbGVtZW50TWFpbgogICAgICAgICkKICAgICAgICBBdWRpb09iamVjdFNldFByb3BlcnR5RGF0YShBdWRpb09iamVjdElEKGtBdWRpb09iamVjdFN5c3RlbU9iamVjdCksCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgJmFkZHJlc3MsIDAsIG5pbCwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBVSW50MzIoTWVtb3J5TGF5b3V0PEF1ZGlvRGV2aWNlSUQ+LnNpemUpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZtdXRhYmxlRGV2aWNlSUQpCiAgICB9Cn0K
+// SPDX-License-Identifier: GPL-3.0-or-later
+import Cocoa
+import CoreAudio
+
+@MainActor
+class AppDelegate: NSObject, NSApplicationDelegate {
+    var statusItem: NSStatusItem!
+    var deviceMenu: NSMenu!
+    
+    // MARK: - State
+    var currentOutputDevice: AudioDeviceID?
+    var currentInputDevice: AudioDeviceID?
+    var outputDeviceName: String = ""
+    var inputDeviceName: String = ""
+    var outputIsBluetooth: Bool = false
+    var inputIsBluetooth: Bool = false
+    var outputDevices: [(id: AudioDeviceID, name: String, isBluetooth: Bool)] = []
+    var inputDevices: [(id: AudioDeviceID, name: String, isBluetooth: Bool)] = []
+    
+    // MARK: - Lifecycle
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        setupStatusBar()
+        refreshDevices()
+        buildDeviceMenu()
+    }
+    
+    func applicationWillTerminate(_ notification: Notification) {
+    }
+    
+    // MARK: - Status Bar
+    private func setupStatusBar() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        updateStatusIcon()
+    }
+    
+    private func updateStatusIcon() {
+        guard let button = statusItem.button else { return }
+        
+        // 图标只看输出设备：蓝牙 → 蓝色天线，本机 → 橙色扬声器
+        let symbolName = outputIsBluetooth ? "antenna.radiowaves.left.and.right" : "speaker.wave.2"
+        let color: NSColor = outputIsBluetooth ? .systemBlue : .systemOrange
+        
+        let config = NSImage.SymbolConfiguration(pointSize: 15, weight: .regular)
+            .applying(.init(paletteColors: [color]))
+        if let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: nil)?
+            .withSymbolConfiguration(config) {
+            image.isTemplate = false
+            button.image = image
+            button.title = ""
+        } else {
+            button.image = nil
+            button.title = outputIsBluetooth ? "BT" : "OUT"
+        }
+        
+        button.toolTip = "输出: \(outputDeviceName)"
+    }
+    
+    // MARK: - Device Menu
+    private func buildDeviceMenu() {
+        refreshDevices()
+        updateStatusIcon()
+        
+        deviceMenu = NSMenu(title: "Sound Device Indicator")
+        
+        // Current output device info
+        let curInfo = NSMenuItem(title: "当前输出: \(outputDeviceName)", action: nil, keyEquivalent: "")
+        curInfo.isEnabled = false
+        deviceMenu.addItem(curInfo)
+        deviceMenu.addItem(NSMenuItem.separator())
+        
+        // Output devices header
+        let outputHeader = NSMenuItem(title: "🔊 输出设备:", action: nil, keyEquivalent: "")
+        outputHeader.attributedTitle = makeAttributedString("🔊 输出设备:", color: .systemGray)
+        outputHeader.isEnabled = false
+        deviceMenu.addItem(outputHeader)
+        
+        for (id, name, isBluetooth) in outputDevices {
+            let isSelected = id == currentOutputDevice
+            let prefix = isSelected ? "✓ " : "   "
+            let btTag = isBluetooth ? " [蓝牙]" : " [本机]"
+            let itemTitle = "\(prefix)\(name)\(btTag)"
+            let menuItem = NSMenuItem(title: itemTitle, action: #selector(selectOutputDevice(_:)), keyEquivalent: "")
+            menuItem.target = self
+            menuItem.representedObject = NSNumber(value: id)
+            if !isSelected {
+                menuItem.attributedTitle = makeAttributedString(itemTitle, color: .secondaryLabelColor)
+            }
+            deviceMenu.addItem(menuItem)
+        }
+        
+        if outputDevices.isEmpty {
+            deviceMenu.addItem(withTitle: "  未找到输出设备", action: nil, keyEquivalent: "")
+        }
+        
+        deviceMenu.addItem(NSMenuItem.separator())
+        
+        // Input devices header
+        let inputHeader = NSMenuItem(title: "🎤 输入设备:", action: nil, keyEquivalent: "")
+        inputHeader.attributedTitle = makeAttributedString("🎤 输入设备:", color: .systemGray)
+        inputHeader.isEnabled = false
+        deviceMenu.addItem(inputHeader)
+        
+        for (id, name, isBluetooth) in inputDevices {
+            let isSelected = id == currentInputDevice
+            let prefix = isSelected ? "✓ " : "   "
+            let btTag = isBluetooth ? " [蓝牙]" : " [本机]"
+            let itemTitle = "\(prefix)\(name)\(btTag)"
+            let menuItem = NSMenuItem(title: itemTitle, action: #selector(selectInputDevice(_:)), keyEquivalent: "")
+            menuItem.target = self
+            menuItem.representedObject = NSNumber(value: id)
+            if !isSelected {
+                menuItem.attributedTitle = makeAttributedString(itemTitle, color: .secondaryLabelColor)
+            }
+            deviceMenu.addItem(menuItem)
+        }
+        
+        if inputDevices.isEmpty {
+            deviceMenu.addItem(withTitle: "  未找到输入设备", action: nil, keyEquivalent: "")
+        }
+        
+        deviceMenu.addItem(NSMenuItem.separator())
+        
+        // Quit
+        let quitItem = NSMenuItem(title: "退出", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        deviceMenu.addItem(quitItem)
+        
+        statusItem.menu = deviceMenu
+    }
+    
+    private func makeAttributedString(_ text: String, color: NSColor) -> NSAttributedString {
+        return NSAttributedString(string: text, attributes: [.foregroundColor: color])
+    }
+    
+    // MARK: - Actions
+    @objc private func selectOutputDevice(_ sender: NSMenuItem) {
+        guard let num = sender.representedObject as? NSNumber else { return }
+        let deviceID = AudioDeviceID(num.uint32Value)
+        AudioUtils.setSystemOutputDevice(deviceID)
+        currentOutputDevice = deviceID
+        outputDeviceName = getDeviceName(for: deviceID)
+        outputIsBluetooth = AudioUtils.isBluetooth(for: deviceID)
+        updateStatusIcon()
+        buildDeviceMenu()
+    }
+    
+    @objc private func selectInputDevice(_ sender: NSMenuItem) {
+        guard let num = sender.representedObject as? NSNumber else { return }
+        let deviceID = AudioDeviceID(num.uint32Value)
+        AudioUtils.setSystemInputDevice(deviceID)
+        currentInputDevice = deviceID
+        inputDeviceName = getDeviceName(for: deviceID)
+        inputIsBluetooth = AudioUtils.isBluetooth(for: deviceID)
+        buildDeviceMenu()
+    }
+    
+    // MARK: - Device Name
+    private func getDeviceName(for deviceID: AudioDeviceID) -> String {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyDeviceNameCFString,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var unmanagedName: Unmanaged<CFString>?
+        var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+        
+        let status = AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, &unmanagedName)
+        if status == noErr, let name = unmanagedName?.takeUnretainedValue() {
+            return name as String
+        }
+        return "未知设备"
+    }
+    
+    // MARK: - Audio Device Discovery
+    private func refreshDevices() {
+        var deviceList = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDevices,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        
+        var size: UInt32 = 0
+        AudioObjectGetPropertyDataSize(AudioObjectID(kAudioObjectSystemObject),
+                                       &deviceList, 0, nil, &size)
+        
+        let count = Int(size) / MemoryLayout<AudioDeviceID>.size
+        var devices = [AudioDeviceID](repeating: 0, count: count)
+        AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+                                   &deviceList, 0, nil, &size, &devices)
+        
+        var output: [(id: AudioDeviceID, name: String, isBluetooth: Bool)] = []
+        var input: [(id: AudioDeviceID, name: String, isBluetooth: Bool)] = []
+        
+        for deviceID in devices {
+            // Check output streams
+            var outAddr = AudioObjectPropertyAddress(
+                mSelector: kAudioDevicePropertyStreams,
+                mScope: kAudioObjectPropertyScopeOutput,
+                mElement: kAudioObjectPropertyElementMain
+            )
+            var streamSize: UInt32 = 0
+            if AudioObjectGetPropertyDataSize(deviceID, &outAddr, 0, nil, &streamSize) == noErr && streamSize > 0 {
+                let n = Int(streamSize) / MemoryLayout<AudioObjectID>.size
+                var streams = [AudioObjectID](repeating: 0, count: n)
+                AudioObjectGetPropertyData(deviceID, &outAddr, 0, nil, &streamSize, &streams)
+                if !streams.isEmpty {
+                    output.append((deviceID, getDeviceName(for: deviceID), AudioUtils.isBluetooth(for: deviceID)))
+                }
+            }
+            
+            // Check input streams
+            var inAddr = AudioObjectPropertyAddress(
+                mSelector: kAudioDevicePropertyStreams,
+                mScope: kAudioObjectPropertyScopeInput,
+                mElement: kAudioObjectPropertyElementMain
+            )
+            streamSize = 0
+            if AudioObjectGetPropertyDataSize(deviceID, &inAddr, 0, nil, &streamSize) == noErr && streamSize > 0 {
+                let n = Int(streamSize) / MemoryLayout<AudioObjectID>.size
+                var streams = [AudioObjectID](repeating: 0, count: n)
+                AudioObjectGetPropertyData(deviceID, &inAddr, 0, nil, &streamSize, &streams)
+                if !streams.isEmpty {
+                    input.append((deviceID, getDeviceName(for: deviceID), AudioUtils.isBluetooth(for: deviceID)))
+                }
+            }
+        }
+        
+        currentOutputDevice = AudioUtils.getCurrentOutputDevice()
+        currentInputDevice = AudioUtils.getCurrentInputDevice()
+        outputDeviceName = currentOutputDevice.map { getDeviceName(for: $0) } ?? "未找到"
+        inputDeviceName = currentInputDevice.map { getDeviceName(for: $0) } ?? "未找到"
+        outputIsBluetooth = AudioUtils.isBluetooth(for: currentOutputDevice)
+        inputIsBluetooth = AudioUtils.isBluetooth(for: currentInputDevice)
+        
+        self.outputDevices = output
+        self.inputDevices = input
+    }
+    
+}
+
+// MARK: - Audio Utilities
+struct AudioUtils {
+    static func getCurrentOutputDevice() -> AudioDeviceID? {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var deviceID = AudioDeviceID(0)
+        var size = UInt32(MemoryLayout<AudioDeviceID>.size)
+        let status = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+                                                &address, 0, nil, &size, &deviceID)
+        guard status == noErr, deviceID != 0 else { return nil }
+        return deviceID
+    }
+    
+    static func getCurrentInputDevice() -> AudioDeviceID? {
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultInputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var deviceID = AudioDeviceID(0)
+        var size = UInt32(MemoryLayout<AudioDeviceID>.size)
+        let status = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+                                                &address, 0, nil, &size, &deviceID)
+        guard status == noErr, deviceID != 0 else { return nil }
+        return deviceID
+    }
+    
+    static func isBluetooth(for deviceID: AudioDeviceID?) -> Bool {
+        guard let deviceID = deviceID else { return false }
+        var transportType: UInt32 = 0
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyTransportType,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        var size = UInt32(MemoryLayout<UInt32>.size)
+        let status = AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, &transportType)
+        guard status == noErr else { return false }
+        return transportType == kAudioDeviceTransportTypeBluetooth ||
+               transportType == kAudioDeviceTransportTypeBluetoothLE
+    }
+    
+    static func setSystemOutputDevice(_ deviceID: AudioDeviceID) {
+        var mutableDeviceID = deviceID
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+                                   &address, 0, nil,
+                                   UInt32(MemoryLayout<AudioDeviceID>.size),
+                                   &mutableDeviceID)
+    }
+    
+    static func setSystemInputDevice(_ deviceID: AudioDeviceID) {
+        var mutableDeviceID = deviceID
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultInputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+                                   &address, 0, nil,
+                                   UInt32(MemoryLayout<AudioDeviceID>.size),
+                                   &mutableDeviceID)
+    }
+}
