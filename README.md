@@ -13,7 +13,8 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   - 列出所有输出设备，点选即切换系统默认输出
   - 列出所有输入设备，点选即切换系统默认输入
   - 每个设备标注 `[蓝牙]` / `[本机]`，当前设备带 `✓` 前缀
-- **实时刷新**：每次打开菜单自动重新枚举设备（插入/拔出耳机、连接蓝牙耳机后立即可见）
+- **输入保护**：macOS 切换默认输出到蓝牙时，系统会连带把默认输入也切过去（HFP 行为）。本 App 会自动还原为你上次选择的输入设备，麦克风不会被"偷换"
+- **实时监听**：通过 CoreAudio 属性监听器实时响应设备插拔 / 蓝牙连接断开，图标颜色自动更新；每次打开菜单也会重新枚举设备
 - **后台运行**：无 Dock 图标（`LSUIElement`），不占程序坞
 
 ## 截图说明
@@ -34,12 +35,25 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   退出                  ⌘Q
 ```
 
+## 下载安装
+
+1. 到 [Releases](../../releases) 页面下载 `SoundDeviceIndicator-v1.0.zip`
+2. 解压后把 `SoundDeviceIndicator.app` 拖入 `/Applications`
+3. 首次运行：由于未做开发者签名，Gatekeeper 可能拦截 → **右键 app → 打开 → 确认** 放行一次
+4. 之后状态栏就会出现音频图标，左键点击即可切换设备
+
+### 设置开机自启
+
+系统设置 → 通用 → 登录项 → 「登录时打开」→ **+** → 选择 `SoundDeviceIndicator.app`
+
 ## 系统要求
 
 - macOS 14.0 (Sonoma) 或更高
 - Apple Silicon（arm64）；Intel Mac 需自行调整编译 target
 
 ## 从源码构建
+
+仓库根目录即源码（`AppDelegate.swift` / `main.swift` / `Info.plist` / 图标资源）。用 Xcode 新建工程或直接打开原工程均可：
 
 1. 用 Xcode 16+ 打开 `SoundDeviceIndicator.xcodeproj`
 2. 直接 **Cmd + R** 运行，或 **Product → Archive** 后通过
@@ -58,28 +72,27 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 | CFBundleIconFile | `AppIcon` |
 | 链接框架 | Cocoa, CoreAudio |
 
-## 安装后首次运行
-
-由于未做开发者签名，Gatekeeper 可能拦截。右键 app → **打开** → 确认即可放行一次。
-
-## 设置开机自启
-
-系统设置 → 通用 → 登录项 → 「登录时打开」→ **+** → 选择 `SoundDeviceIndicator.app`
-
 ## 技术实现
 
 - 基于 **Core Audio C API**（`AudioObjectGetPropertyData` 系列）读取与设置系统默认设备
 - 蓝牙判定：读取设备的 `kAudioDevicePropertyTransportType`，匹配
   `kAudioDeviceTransportTypeBluetooth` 或 `kAudioDeviceTransportTypeBluetoothLE`
 - 输入/输出设备区分：枚举各设备的 `kAudioDevicePropertyStreams`，按 Output / Input scope 分类
-- 状态栏图标使用 SF Symbols（`speaker.wave.2` / `antenna.radiowaves.left.and.right` / `mic`），
+- 实时事件：`AudioObjectAddPropertyListener` 监听默认输出 / 默认输入 / 设备列表三个属性；
+  回调在非主线程触发，统一派发回主线程处理。由于 macOS 默认设备切换是异步落定的，
+  事件后还会延迟补一次"稳定值"重读，避免读到旧设备
+- 输入保护：记录用户真正选择的输入设备，检测到被系统连带改掉且原设备仍在线时静默还原（带防抖锁，避免还原操作自身触发的事件造成来回震荡）
+- 菜单刷新只发生在 `NSMenuDelegate.menuNeedsUpdate`（AppKit 设计的弹空前更新时机）；
+  任何其它时机修改正在 tracking 的菜单都会导致左键弹出失效——这是本项目踩过的最大的坑
+- 状态栏图标使用 SF Symbols（`speaker.wave.2` / `antenna.radiowaves.left.and.right`），
   通过 `NSImage.SymbolConfiguration(paletteColors:)` 着色
 - 纯 AppKit，无第三方依赖
 
 ## 已知限制
 
-- 设备变化采用「打开菜单时刷新」策略，非实时监听（菜单栏颜色可能在设备被其他程序切换后延迟到下次交互才更新）
 - 仅显示/切换系统级默认设备，不支持多输出聚合（Aggregate Device）的高级配置
+- 蓝牙 HFP 场景下部分耳机的麦克风音质会下降，这是蓝牙协议本身的限制；若不希望切换输出时影响录音，本 App 的输入保护会自动把输入还原回原设备
+- 与其他菜单栏管理类工具（如 tuck、Bartender）共存时，图标可能被收纳隐藏，属正常现象
 
 ## 许可
 
