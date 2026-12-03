@@ -44,7 +44,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 ## 下载安装
 
-1. 到 [Releases](../../releases) 页面下载 `SoundDeviceIndicator-v1.1.zip`
+1. 到 [Releases]页面下载
 2. 解压后把 `SoundDeviceIndicator.app` 拖入 `/Applications`
 3. 首次运行：由于未做开发者签名，Gatekeeper 可能拦截 → **右键 app → 打开 → 确认** 放行一次
 4. 之后状态栏就会出现音频图标，左键点击即可切换设备、调节音量
@@ -93,7 +93,6 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   「设备 + streams × 属性/元素」集合，避免切换设备后残留回调累积
 - 输入保护：记录用户真正选择的输入设备，检测到被系统连带改掉且原设备仍在线时静默还原（带防抖锁，避免还原操作自身触发的事件造成来回震荡）
 - 菜单刷新只发生在 `NSMenuDelegate.menuNeedsUpdate`（AppKit 设计的弹空前更新时机）；
-  任何其它时机修改正在 tracking 的菜单都会导致左键弹出失效——这是本项目踩过的最大的坑
 - 状态栏图标使用 SF Symbols（`speaker.wave.2` / `antenna.radiowaves.left.and.right`），
   通过 `NSImage.SymbolConfiguration(paletteColors:)` 着色
 - 纯 AppKit，无第三方依赖，不引入 SwiftUI / Combine
