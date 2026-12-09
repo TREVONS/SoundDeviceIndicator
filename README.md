@@ -1,6 +1,6 @@
 # SoundDeviceIndicator
 
-macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输出设备**的类型，点击即可快速切换输入/输出设备，并直接调节输出/输入音量。
+macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输出设备**的类型，点击即可快速切换输入/输出设备、调节音量，并在蓝牙设备名后显示剩余电量。
 
 ## 功能
 
@@ -15,6 +15,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   - 列出所有输出设备，点选即切换系统默认输出
   - 列出所有输入设备，点选即切换系统默认输入
   - 每个设备标注 `[蓝牙]` / `[本机]`，当前设备带 `✓` 前缀；设备名最多显示 20 字符
+  - **蓝牙设备电量**：名称后显示剩余电量（如 `70%`），多个值（左右耳 / 充电盒）取最小值，≤20% 橙色提示；读不到则不显示
   - 设置子菜单可独立开关音量文字、输出滑块、输入滑块
 - **输入保护**：macOS 切换默认输出到蓝牙时，系统会连带把默认输入也切过去（HFP 行为）。本 App 会自动还原为你上次选择的输入设备，麦克风不会被"偷换"
 - **实时监听**：通过 CoreAudio 属性监听器实时响应设备插拔 / 蓝牙连接断开，图标颜色自动更新；每次打开菜单也会重新枚举设备
@@ -32,11 +33,11 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   ────────────────
   🔊 输出设备:
      ✓ MacBook Pro扬声器 [本机]
-       AirPods Pro        [蓝牙]
+       AirPods Pro        [蓝牙 65%]
   ────────────────
   🎤 输入设备:
      ✓ MacBook Pro麦克风  [本机]
-       AirPods Pro        [蓝牙]
+       AirPods Pro        [蓝牙 65%]
   ────────────────
   设置…                    ,
   退出                    ⌘Q
@@ -44,10 +45,11 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 ## 下载安装
 
-1. 到 [Releases]页面下载
+1. 到 [Releases](../../releases) 页面下载 `SoundDeviceIndicator-v1.2.zip`
 2. 解压后把 `SoundDeviceIndicator.app` 拖入 `/Applications`
 3. 首次运行：由于未做开发者签名，Gatekeeper 可能拦截 → **右键 app → 打开 → 确认** 放行一次
-4. 之后状态栏就会出现音频图标，左键点击即可切换设备、调节音量
+4. 首次打开菜单会弹出蓝牙授权 → 点 **允许**，否则读不到电量（不影响设备切换与音量调节）
+5. 之后状态栏就会出现音频图标，左键点击即可切换设备、调节音量、查看电量
 
 ### 设置开机自启
 
@@ -60,7 +62,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 ## 从源码构建
 
-源码在 `v1.1/` 目录（仓库中另有 `v1.0/` 旧版留档）。Xcode 工程的 source root 与 `INFOPLIST_FILE` 均已指向 `v1.1/`：
+源码在 `v1.2/` 目录（仓库中另有 `v1.0/`、`v1.1/` 旧版留档）。Xcode 工程的 source root 与 `INFOPLIST_FILE` 均已指向 `v1.2/`：
 
 1. 用 Xcode 16+ 打开 `SoundDeviceIndicator.xcodeproj`
 2. 直接 **Cmd + R** 运行，或 **Product → Archive** 后通过
@@ -71,13 +73,14 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 | 配置项 | 值 |
 |--------|-----|
-| Info.plist File | `v1.1/Info.plist` |
+| Info.plist File | `v1.2/Info.plist` |
 | Generate Info.plist File | NO |
 | Product Bundle Identifier | `com.trevons.sounddeviceindicator` |
 | LSUIElement | YES（隐藏 Dock 图标） |
+| NSBluetoothAlwaysUsageDescription | YES（读取蓝牙电量的授权文案） |
 | LSApplicationCategoryType | `public.app-category.utilities` |
 | CFBundleIconFile | `AppIcon` |
-| 链接框架 | Cocoa, CoreAudio |
+| 链接框架 | Cocoa, CoreAudio, IOBluetooth |
 
 ## 技术实现
 
@@ -93,11 +96,21 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   「设备 + streams × 属性/元素」集合，避免切换设备后残留回调累积
 - 输入保护：记录用户真正选择的输入设备，检测到被系统连带改掉且原设备仍在线时静默还原（带防抖锁，避免还原操作自身触发的事件造成来回震荡）
 - 菜单刷新只发生在 `NSMenuDelegate.menuNeedsUpdate`（AppKit 设计的弹空前更新时机）；
+  任何其它时机修改正在 tracking 的菜单都会导致左键弹出失效——这是本项目踩过的最大的坑
+- **蓝牙电量**：通过 IOBluetooth 私有 API（`batteryPercentSingle / Left / Right / Combined`）
+  读取已配对设备电量，按设备名与 CoreAudio 设备对应；多值取最小值合并成一个百分比，
+  每次弹菜单重新读取。用 ObjC runtime 动态调用并兼容 int / NSNumber 两种返回签名，
+  读不到就静默不显示。这些是私有 API，App Store 会拒审，本项目为 ad-hoc 签名 + GitHub 分发
 - 状态栏图标使用 SF Symbols（`speaker.wave.2` / `antenna.radiowaves.left.and.right`），
   通过 `NSImage.SymbolConfiguration(paletteColors:)` 着色
 - 纯 AppKit，无第三方依赖，不引入 SwiftUI / Combine
 
 ## 更新日志
+
+### v1.2
+
+- 新增蓝牙设备电量显示：设备名后追加剩余百分比，多值取最小，≤20% 橙色提示
+- 新增蓝牙权限声明（`NSBluetoothAlwaysUsageDescription`），首次运行弹一次授权
 
 ### v1.1
 
@@ -110,6 +123,8 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 ## 已知限制
 
 - 仅显示/切换系统级默认设备，不支持多输出聚合（Aggregate Device）的高级配置
+- **蓝牙电量依赖私有 API**，可能随 macOS 升级失效（读不到就静默不显示，不影响其它功能）；不是所有蓝牙设备都上报电量，部分耳机（如走 HFP/A2DP 的普通耳机）可能读不到
+- 蓝牙授权绑二进制签名，升级到新版本后需要重新授权一次
 - 蓝牙 HFP 场景下部分耳机的麦克风音质会下降，这是蓝牙协议本身的限制；若不希望切换输出时影响录音，本 App 的输入保护会自动把输入还原回原设备
 - 与其他菜单栏管理类工具（如 tuck、Bartender）共存时，图标可能被收纳隐藏，属正常现象
 
