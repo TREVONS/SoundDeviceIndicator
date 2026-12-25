@@ -289,7 +289,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         for (id, name, isBluetooth) in outputDevices {
             let menuItem = makeDeviceItem(name: name, isBluetooth: isBluetooth,
-                                          battery: isBluetooth ? batteryByDevice[name]?.level : nil,
+                                          battery: isBluetooth ? batteryByDevice[name] : nil,
                                           isSelected: id == currentOutputDevice,
                                           action: #selector(selectOutputDevice(_:)), deviceID: id)
             menu.addItem(menuItem)
@@ -308,7 +308,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         for (id, name, isBluetooth) in inputDevices {
             let menuItem = makeDeviceItem(name: name, isBluetooth: isBluetooth,
-                                          battery: isBluetooth ? batteryByDevice[name]?.level : nil,
+                                          battery: isBluetooth ? batteryByDevice[name] : nil,
                                           isSelected: id == currentInputDevice,
                                           action: #selector(selectInputDevice(_:)), deviceID: id)
             menu.addItem(menuItem)
@@ -356,8 +356,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     /// 设备行：名称在前，"本机/蓝牙"标签紧跟其后，蓝牙设备再跟电量（不做右对齐）。
-    private func makeDeviceItem(name: String, isBluetooth: Bool, battery: Int?, isSelected: Bool,
-                                action: Selector, deviceID: AudioDeviceID) -> NSMenuItem {
+    private func makeDeviceItem(name: String, isBluetooth: Bool, battery: BluetoothBattery.Snapshot?,
+                                isSelected: Bool, action: Selector, deviceID: AudioDeviceID) -> NSMenuItem {
         let item = NSMenuItem(title: "", action: action, keyEquivalent: "")
         item.target = self
         item.representedObject = NSNumber(value: deviceID)
@@ -378,13 +378,18 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             .font: tagFont,
             .foregroundColor: isBluetooth ? NSColor.systemBlue : NSColor.systemGray,
         ]))
-        // 蓝牙设备读到电量时追加，例如「AirPods Pro  蓝牙 65%」；
+        // 蓝牙设备读到电量时追加：
+        // 左右都有 →「AirPods Pro  蓝牙  左80% 右75%」；只有单值 →「soundcore C50i  蓝牙  80%」。
         // 电量偏低用橙色提示，读不到则完全不显示（不影响菜单宽度）。
-        if let level = battery {
-            title.append(NSAttributedString(string: "  \(level)%", attributes: [
-                .font: NSFont.monospacedDigitSystemFont(ofSize: 11, weight: .medium),
-                .foregroundColor: level <= 20 ? NSColor.systemOrange : NSColor.secondaryLabelColor,
-            ]))
+        if let parts = battery?.displayParts, !parts.isEmpty {
+            for (index, part) in parts.enumerated() {
+                let prefix = index == 0 ? "  " : " "
+                let text = part.label.isEmpty ? "\(part.level)%" : "\(part.label)\(part.level)%"
+                title.append(NSAttributedString(string: prefix + text, attributes: [
+                    .font: NSFont.monospacedDigitSystemFont(ofSize: 11, weight: .medium),
+                    .foregroundColor: part.level <= 20 ? NSColor.systemOrange : NSColor.secondaryLabelColor,
+                ]))
+            }
         }
         item.attributedTitle = title
         return item

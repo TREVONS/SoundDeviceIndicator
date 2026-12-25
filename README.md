@@ -15,7 +15,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   - 列出所有输出设备，点选即切换系统默认输出
   - 列出所有输入设备，点选即切换系统默认输入
   - 每个设备标注 `[蓝牙]` / `[本机]`，当前设备带 `✓` 前缀；设备名最多显示 20 字符
-  - **蓝牙设备电量**：名称后显示剩余电量（如 `70%`），多个值（左右耳 / 充电盒）取最小值，≤20% 橙色提示；读不到则不显示
+  - **蓝牙设备电量**：名称后按百分比显示剩余电量；左右耳都有数据时分别展示（如 `左80% 右75%`），抓不到左右时只显示一个百分比（如 `80%`）；≤20% 橙色提示，读不到则不显示
   - 设置子菜单可独立开关音量文字、输出滑块、输入滑块
 - **输入保护**：macOS 切换默认输出到蓝牙时，系统会连带把默认输入也切过去（HFP 行为）。本 App 会自动还原为你上次选择的输入设备，麦克风不会被"偷换"
 - **实时监听**：通过 CoreAudio 属性监听器实时响应设备插拔 / 蓝牙连接断开，图标颜色自动更新；每次打开菜单也会重新枚举设备
@@ -33,11 +33,11 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
   ────────────────
   🔊 输出设备:
      ✓ MacBook Pro扬声器 [本机]
-       AirPods Pro        [蓝牙 65%]
+       AirPods Pro        蓝牙  左80% 右75%
   ────────────────
   🎤 输入设备:
      ✓ MacBook Pro麦克风  [本机]
-       AirPods Pro        [蓝牙 65%]
+       AirPods Pro        蓝牙  左80% 右75%
   ────────────────
   设置…                    ,
   退出                    ⌘Q
@@ -45,7 +45,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 ## 下载安装
 
-1. 到 [Releases](../../releases) 页面下载 `SoundDeviceIndicator-v1.2.zip`
+1. 到 [Releases](../../releases) 页面下载 `SoundDeviceIndicator-v1.3.zip`
 2. 解压后把 `SoundDeviceIndicator.app` 拖入 `/Applications`
 3. 首次运行：由于未做开发者签名，Gatekeeper 可能拦截 → **右键 app → 打开 → 确认** 放行一次
 4. 首次打开菜单会弹出蓝牙授权 → 点 **允许**，否则读不到电量（不影响设备切换与音量调节）
@@ -62,7 +62,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 ## 从源码构建
 
-源码在 `v1.2/` 目录（仓库中另有 `v1.0/`、`v1.1/` 旧版留档）。Xcode 工程的 source root 与 `INFOPLIST_FILE` 均已指向 `v1.2/`：
+源码在 `v1.3/` 目录（仓库中另有 `v1.0/`、`v1.1/`、`v1.2/` 旧版留档）。Xcode 工程的 source root 与 `INFOPLIST_FILE` 均已指向 `v1.3/`：
 
 1. 用 Xcode 16+ 打开 `SoundDeviceIndicator.xcodeproj`
 2. 直接 **Cmd + R** 运行，或 **Product → Archive** 后通过
@@ -73,7 +73,7 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 
 | 配置项 | 值 |
 |--------|-----|
-| Info.plist File | `v1.2/Info.plist` |
+| Info.plist File | `v1.3/Info.plist` |
 | Generate Info.plist File | NO |
 | Product Bundle Identifier | `com.trevons.sounddeviceindicator` |
 | LSUIElement | YES（隐藏 Dock 图标） |
@@ -98,7 +98,8 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 - 菜单刷新只发生在 `NSMenuDelegate.menuNeedsUpdate`（AppKit 设计的弹空前更新时机）；
   任何其它时机修改正在 tracking 的菜单都会导致左键弹出失效——这是本项目踩过的最大的坑
 - **蓝牙电量**：通过 IOBluetooth 私有 API（`batteryPercentSingle / Left / Right / Combined`）
-  读取已配对设备电量，按设备名与 CoreAudio 设备对应；多值取最小值合并成一个百分比，
+  读取已配对设备电量，按设备名与 CoreAudio 设备对应；返回值为 `unsigned char`，`0` 表示设备不上报
+  而非 0% 电量。左右耳都有有效值时分别展示，否则按单值 → 充电盒 → 单侧顺序只显示一个百分比；
   每次弹菜单重新读取。用 ObjC runtime 动态调用并兼容 int / NSNumber 两种返回签名，
   读不到就静默不显示。这些是私有 API，App Store 会拒审，本项目为 ad-hoc 签名 + GitHub 分发
 - 状态栏图标使用 SF Symbols（`speaker.wave.2` / `antenna.radiowaves.left.and.right`），
@@ -106,6 +107,11 @@ macOS 菜单栏音频设备指示器。在状态栏实时显示当前系统**输
 - 纯 AppKit，无第三方依赖，不引入 SwiftUI / Combine
 
 ## 更新日志
+
+### v1.3
+
+- 蓝牙电量改为左右分别展示（`左80% 右75%`）；抓不到左右时只显示一个百分比
+- 修正电量字段 `0` 值语义（表示不上报而非 0%）
 
 ### v1.2
 

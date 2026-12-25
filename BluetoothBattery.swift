@@ -6,25 +6,39 @@ import IOBluetooth
 ///
 /// 数据来源是 IOBluetooth 的私有方法（batteryPercentSingle / Left / Right / Combined），
 /// Apple 未公开，App Store 审核会拒绝；本项目为 ad-hoc 签名 + GitHub 分发，不受影响。
-/// 读不到时返回 nil，调用方应静默不显示，绝不弹权限、不报错。
+/// 读不到时返回空片段，调用方应静默不显示，绝不报错。
 ///
-/// 全程不使用 CoreBluetooth，因此不需要蓝牙权限（TCC）弹窗——
-/// IOBluetoothDevice.pairedDevices() 读的是 Classic 蓝牙配对列表，无需用户授权。
+/// 需要 Info.plist 中的 NSBluetoothAlwaysUsageDescription，否则读取配对列表会触发 TCC 崩溃。
 enum BluetoothBattery {
     /// 单个设备的一次电量快照。
+    /// 私有方法返回 unsigned char（0...100），0 表示「设备不上报」而非 0% 电量。
     struct Snapshot {
         let single: Int?
         let left: Int?
         let right: Int?
         let combined: Int?
 
-        /// 合并成一个总电量：取所有有效值里的最小值。
-        /// AirPods 会同时给出左右耳与充电盒，最小值能反映「哪块最先没电」。
-        /// 单一设备（如 soundcore C50i）只有 single 有值，直接返回它。
-        var level: Int? {
-            let values = [single, left, right, combined].compactMap { $0 }
-                .filter { $0 > 0 && $0 <= 100 }
-            return values.min()
+        /// 菜单中要显示的电量片段：(前缀, 百分比)。
+        /// 左右耳都有数据时分别展示；抓不到左右时只显示一个百分比
+        /// （单值优先，其次充电盒，再退到仅有的单侧）。
+        var displayParts: [(label: String, level: Int)] {
+            let l = valid(left)
+            let r = valid(right)
+            if let l, let r {
+                return [("左", l), ("右", r)]
+            }
+            if let single = valid(single) { return [("", single)] }
+            if let combined = valid(combined) { return [("", combined)] }
+            if let l { return [("", l)] }
+            if let r { return [("", r)] }
+            return []
+        }
+
+        var hasBattery: Bool { !displayParts.isEmpty }
+
+        private func valid(_ raw: Int?) -> Int? {
+            guard let raw, raw > 0, raw <= 100 else { return nil }
+            return raw
         }
     }
 
@@ -42,7 +56,7 @@ enum BluetoothBattery {
                 combined: readPercent(device, "batteryPercentCombined")
             )
             // 只有真的读到至少一个电量值才记录，避免空快照占位
-            if snap.level != nil {
+            if snap.hasBattery {
                 result[name] = snap
             }
         }
